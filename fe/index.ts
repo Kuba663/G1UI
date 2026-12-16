@@ -9,6 +9,10 @@ const originalConsoleErr = console.error;
 const today: string = new Date().toISOString().replace(':','ː');
 const log: string = `./logs/fe-${today}.log`;
 
+if (!fs.existsSync('./logs/')) {
+    fs.mkdirSync('./logs/')
+}
+
 fs.writeFileSync(log, "");
 
 console.log = function(...data: any[]) {
