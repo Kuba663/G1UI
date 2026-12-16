@@ -22,6 +22,9 @@ input:not([type="checkbox"]) {
 input:invalid {
     outline: 1px solid red;
 }
+input:disabled {
+    display: none;
+}
 
 span.glyphicon {
     display: inline;
