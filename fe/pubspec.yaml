@@ -1,0 +1,7 @@
+name: fe
+
+environment:
+  sdk: ^3.14.1
+
+dev_dependencies:
+  sass: ^1.109.0

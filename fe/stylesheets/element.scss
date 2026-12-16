@@ -1,0 +1,37 @@
+.inputs {
+    grid-area: inputs;
+}
+.outputs {
+    grid-area: outputs;
+}
+node-input,
+node-output,
+label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 30px;
+}
+node-output {
+    justify-content: flex-end;
+}
+input:not([type="checkbox"]) {
+    width: 10em;
+    user-select: text;
+}
+input:invalid {
+    outline: 1px solid red;
+}
+
+span.glyphicon {
+    display: inline;
+    margin: 1px;
+}
+
+node-input span.glyphicon, node-output span.glyphicon {
+    cursor: crosshair;
+    touch-action: none;
+    padding: 5px;
+    font-size: 16px;
+}
+hr { margin: 0; border: 0; border-top: 1px solid #d3dce7; }

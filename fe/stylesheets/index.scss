@@ -1,0 +1,264 @@
+$area-inputs: inputs;
+$area-outputs: outputs;
+$area-header: header;
+$area-categories: categories;
+$area-list: list;
+
+.workspace {
+    position: relative;
+    margin-left: 34px;
+    height: 100vh;
+    overflow: auto;
+    transition: margin-left 0.3s;
+
+    &.shifted { 
+        margin-left: 284px;
+    }
+
+    canvas {
+        width: max(100%, 1200px);
+        height: max(100%, 900px);
+        background: radial-gradient(#d5dfe9 1px, transparent 1px) 0 0 / 18px 18px #f6f9fc;
+        display: block;
+    }
+
+    floating-node {
+        display: block;
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: 10;
+        margin: 0;
+
+        border: 1px solid #acbdcf;
+        border-radius: 5px;
+        background: white;
+        touch-action: none;
+        user-select: none;
+
+        &::part(header) {
+            display: block;
+            cursor: grab;
+            touch-action: none;
+            margin: 1px;
+            background: #e6eff9;
+            padding: 5px 8px;
+        
+            &:active {
+                cursor: grabbing;
+            }
+
+            span {
+                display: inline;
+                margin: 1px;
+            }
+        }
+
+        &::part(body) {
+            display: grid;
+            gap: 12px;
+            padding: 4px;
+            grid-template-areas: 
+                "#{$area-inputs} #{$area-outputs}";
+        
+            .inputs {
+                grid-area: $area-inputs;
+                text-align: left;
+            }
+        
+            .outputs {
+                grid-area: $area-outputs;
+                text-align: right;
+            } 
+        }
+    }
+}
+
+dialog#search {
+    &[open] {
+        display: grid;
+    }
+
+    grid-template-areas:
+        "#{$area-header} #{$area-header}"
+        "#{$area-categories} #{$area-list}";
+
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+    grid-template-rows: 35px minmax(0, 10fr);
+
+    gap: 2px;
+    background-color: gray;
+    padding: 0;
+    width: 75%;
+    height: 75%;
+    overflow: hidden;
+
+    header {
+        grid-area: $area-header;
+        background-color: white;
+        padding-right: 25px;
+
+        form {
+            display: grid;
+            grid-template-columns: 1fr 40px;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+
+            input {
+                min-width: 0;
+                padding: 5px;
+                border: 1px solid lightgray;
+            }
+
+            button {
+                border: 1px solid lightgray;
+                border-left: none;
+                background-color: white;
+                cursor: pointer;
+    
+                &:hover {
+                    background-color: lightgray;
+                }
+            }
+        }
+    }
+
+    .categories {
+        grid-area: $area-categories;
+        background-color: white;
+        min-height: 0;
+        min-width: 0;
+    }
+
+    .items {
+        grid-area: $area-list;
+        background-color: white;
+        min-height: 0;
+        min-width: 0;
+    }
+
+    .dialogClose {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        cursor: pointer;
+    }
+}
+
+.dialogList {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    box-sizing: border-box;
+
+    li {
+        border-bottom: 1px solid lightgray;
+        padding: 5px;
+
+        &:hover {
+            cursor: pointer;
+            background-color: lightgray;
+        }
+    }
+}
+
+dialog:not([open]) { display: none; }
+
+tree-view {
+    list-style: none;
+    display: block;
+
+    tree-node {
+        display: block;
+        cursor: pointer;
+
+        ul {
+            list-style: none;
+            padding-left: 15px;
+        }
+
+        &:not([open]) > ul {
+            display: none;
+        }
+    }
+}
+
+#sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 0px;
+    overflow: hidden;
+    background: white;
+    transition: width 0.3s;
+    overflow-y: auto;
+    
+    &.open {
+        width: 250px;
+        z-index: 20;
+    }
+}
+$blue: #1766ba;
+#rail {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 34px;
+    background: $blue;
+    transition: left 0.3s;
+    button {
+        width: 100%;
+        border: none;
+        color: white;
+        background: transparent;
+        padding: 10px 0;
+    }
+}
+#sidebar.open + #rail { left: 250px; }
+
+#sidebar, #create {
+    button, input, select {
+        background: white;
+        border: 1px solid #d3dce7;
+        border-radius: 4px;
+        padding: 5px;
+    }
+    button:hover { background: #e6eff9; }
+    button:disabled { opacity: .4; }
+    .glyphicon { color: $blue; }
+}
+
+#sidebar {
+    nav { display: flex; padding: 8px 4px; gap: 4px; }
+    button { font-size: 13px; white-space: nowrap; flex: 1; }
+    tree-node { line-height: 30px; overflow-wrap: anywhere; }
+    [part=icon] { margin: 0 8px; }
+    [aria-selected=true] { background: #e6eff9; }
+}
+
+#create {
+    width: min(840px, 95vw);
+    padding: 20px;
+    border: 1px solid #acbdcf;
+    border-radius: 8px;
+    &::backdrop { background: #132d4f55; }
+    label, header, footer { display: flex; align-items: center; gap: 10px; }
+    label { margin: 20px 0; }
+    input, select { width: 100%; min-width: 0; }
+    fieldset:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    header { justify-content: space-between; margin-bottom: 8px; }
+    section { height: min(32vh, 260px); overflow: auto; border: 1px solid #d3dce7; }
+    editable-table div { display: grid; grid-template-columns: 3fr 2fr 30px; gap: 4px; padding: 4px; }
+    editable-field { min-width: 0; }
+    .columns { background: #eff4fa; }
+    .glyphicon-plus { color: green; }
+    .glyphicon-minus { color: #b42432; }
+    footer { justify-content: end; margin-top: 20px; }
+    button[type=submit] {
+        background: $blue;
+        padding: 6px 16px;
+        &, .glyphicon { color: white; }
+    }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>G1</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/stylesheets/index.css" />
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/css/bootstrap.min.css">
+        <link rel="preload" href="/stylesheets/element.css" id="element-style" as="fetch" crossorigin/>
+        <link rel="preload" href="/G1-templates.html" id="g1-templates" as="fetch" crossorigin/>
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.0/js/bootstrap.min.js"></script>
+    </head>
+    <body>
+        <aside id="sidebar" class="open">
+            <nav>
+                <button id="newProject" title="Nowy projekt"><span class="glyphicon glyphicon-folder-open"></span> Projekt</button>
+                <button id="newFunction" title="Nowa funkcja"><span class="glyphicon glyphicon-console"></span> Funkcja</button>
+                <button id="addReturn" title="Dodaj wyjście" disabled><span class="glyphicon glyphicon-log-out"></span> Wyjście</button>
+            </nav>
+            <tree-view></tree-view>
+        </aside>
+        <div id="rail">
+            <button id="toggle" aria-label="Drzewo projektów"><span class="glyphicon glyphicon-menu-hamburger"></span></button>
+            <button id="addNode" title="Dodaj węzeł (Ctrl + Spacja)"><span class="glyphicon glyphicon-plus"></span></button>
+        </div>
+        <main class="workspace shifted">
+        </main>
+        <dialog id="create">
+            <form>
+                <h4>Nowa funkcja</h4>
+                <label>Nazwa <input autofocus required maxlength="64"></label>
+                <fieldset>
+                    <editable-table label="Wejścia"></editable-table>
+                    <editable-table label="Wyjścia"></editable-table>
+                </fieldset>
+                <footer>
+                    <button type="button"><span class="glyphicon glyphicon-remove"></span> Anuluj</button>
+                    <button type="submit"><span class="glyphicon glyphicon-ok"></span> Utwórz</button>
+                </footer>
+            </form>
+        </dialog>
+        <dialog id="search">
+            <span class="dialogClose glyphicon glyphicon-remove"></span>
+            <header>
+                <form id="find-template">
+                    <input type="search" name="template">
+                    <button type="submit" aria-label="Szukaj">
+                        <span class="glyphicon glyphicon-search"></span>
+                    </button>
+                </form>
+            </header>
+            <div class="categories">
+                <ul id="catlist" class="dialogList"></ul>
+            </div>
+            <div class="items">
+                <ul id="itemlist" class="dialogList"></ul>
+            </div>
+        </dialog>
+        <script src="/js/index.js"></script>
+    </body>
+</html>

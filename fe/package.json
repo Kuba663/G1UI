@@ -1,0 +1,22 @@
+{
+  "name": "fe",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node ./index.js",
+    "build": "((tsc -p ts/tsconfig.json --noEmit & dart pub get) && (esbuild ts/index.ts --bundle --target=es2023 --outfile=static/js/index.js & dart compile-sass.dart stylesheets/index.scss stylesheets/element.scss)) & tsc index.ts",
+    "reset": "npm run build && node ./index.js"
+  },
+  "author": "",
+  "license": "ARR",
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "esbuild": "0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
